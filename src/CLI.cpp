@@ -14,6 +14,10 @@ static void printHelp() {
         << "Options:\n"
         << "  --grid <N>             Grid size (default: 1000)\n"
         << "  --days <N>             Maximum simulation days (default: 200)\n"
+        << "  --threads <N>          Number of simulation threads (default: 1)\n"
+        << "  --chunks <C>           Number of tasks/chunks per day (default: 4)\n"
+        << "  --division <type>      Grid division: rows, blocks or interleaved (default: rows)\n"
+        << "  --execution <mode>     Execution: thread-per-day or thread-pool (default: thread-per-day)\n"
         << "  --seed <N>             Random seed (default: 42)\n"
         << "  --beta <value>         Infection probability (default: 0.08)\n"
         << "  --duration <N>         Infection duration (default: 7)\n"
@@ -63,6 +67,18 @@ void parseCommandLine(
             }
             else if (option == "--days") {
                 config.maxDays = std::stoi(value);
+            }
+            else if (option == "--threads") {
+                config.threadCount = std::stoi(value);
+            }
+            else if (option == "--chunks") {
+                config.chunkCount = std::stoi(value);
+            }
+            else if (option == "--division") {
+                config.division = value;
+            }
+            else if (option == "--execution") {
+                config.execution = value;
             }
             else if (option == "--seed") {
                 config.seed = std::stoull(value);
@@ -115,4 +131,24 @@ void parseCommandLine(
             );
         }
     }
+    if (config.threadCount <= 0) {
+        throw std::invalid_argument("Thread count must be positive.");
+    }
+
+    if (config.chunkCount <= 0) {
+        throw std::invalid_argument("Chunk count must be positive.");
+    }
+    if (config.division != "rows" && config.division != "blocks" && config.division != "interleaved") {
+        throw std::invalid_argument(
+            "Division must be 'rows', 'blocks', or 'interleaved'."
+        );
+    }
+
+    if (config.execution != "thread-per-day" &&
+        config.execution != "thread-pool") {
+        throw std::invalid_argument(
+            "Execution must be 'thread-per-day' or 'thread-pool'."
+        );
+    }
+
 }

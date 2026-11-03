@@ -38,7 +38,26 @@ int main(int argc, char* argv[]) {
              day <= config.maxDays && simulation.hasInfections();
              ++day) {
 
-            simulation.simulateDay(day);
+            if (config.execution == "thread-pool")
+            {
+                simulation.simulateDayThreadPool(day);
+            }
+            else if (config.threadCount == 1)
+            {
+                simulation.simulateDay(day);
+            }
+            else if (config.division == "rows")
+            {
+                simulation.simulateDayParallel(day, config.threadCount);
+            }
+            else if (config.division == "blocks")
+            {
+                simulation.simulateDayParallelBlocks(day, config.threadCount);
+            }
+            else if (config.division == "interleaved")
+            {
+                simulation.simulateDayParallelInterleaved(day, config.threadCount);
+            }
 
             // Record daily statistics.
             writer.writeRow(day, simulation);

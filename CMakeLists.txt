@@ -15,6 +15,7 @@ add_library(simulation
     src/Simulation.cpp
     src/CSVWriter.cpp
     src/CLI.cpp
+    src/ThreadPool.cpp
 )
 add_executable(pandemic_sim
     src/main.cpp
