@@ -9,8 +9,21 @@ test_simulation
 pandemic_sim
 simulation_tests
 
-# Generated results
+# Generated CSV results: ignore by default
 results/*.csv
+
+# Keep final experiment summaries
+!results/e1_daily_statistics.csv
+!results/e1_seed_summary.csv
+!results/e2_beta_summary.csv
+!results/e2_seed_durations.csv
+!results/e3_vaccination_summary.csv
+!results/e4_intervention_summary.csv
+!results/e4_seed_results.csv
+!results/e5_sird_results.csv
+
+# Ignore simulation logs
+results/*.log
 
 # Generated snapshots
 snapshots/

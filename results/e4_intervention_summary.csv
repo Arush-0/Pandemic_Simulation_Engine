@@ -1,0 +1,5 @@
+configuration,peak_I_mean,peak_I_std,peak_day_mean,peak_day_std,duration_mean,duration_std,deaths_mean,deaths_std
+Baseline,6535.6,473.7,182.0,21.75,587.7,81.54,2444.4,56.95
+Lockdown,5256.3,86.06,259.8,72.82,711.1,68.97,2344.6,68.51
+Masks,3179.9,434.47,365.0,55.45,1109.2,149.99,2203.8,53.17
+Masks + Lockdown,3179.9,434.47,365.0,55.45,1109.2,149.99,2203.8,53.17
