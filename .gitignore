@@ -17,3 +17,11 @@ snapshots/
 
 # Generated PPM snapshots
 results/**/*.ppm
+
+# Python virtual environment
+.venv/
+
+# Temporary backup files
+*.before_threads
+*.before_blocks
+*.backup

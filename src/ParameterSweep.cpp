@@ -14,7 +14,8 @@ static SweepSummary runSingleSimulation(
     double beta,
     double vaccinationFraction,
     std::uint64_t seed,
-    std::size_t runId
+    std::size_t runId,
+    int threadCount = 1
 )
 {
     SimulationConfig config = baseConfig;
@@ -23,9 +24,9 @@ static SweepSummary runSingleSimulation(
     config.vaccinationFraction = vaccinationFraction;
     config.seed = seed;
 
-    // Each sweep task runs one sequential simulation.
-    config.threadCount = 1;
-    config.execution = "thread-per-day";
+    // Thread count is configurable for Part D4.
+    config.threadCount = threadCount;
+    config.execution = threadCount > 1 ? "thread-pool" : "thread-per-day";
     config.snapshotInterval = 0;
     config.asyncSnapshots = false;
 
@@ -62,7 +63,15 @@ static SweepSummary runSingleSimulation(
          day <= config.maxDays && simulation.hasInfections();
          ++day)
     {
-        simulation.simulateDay(day);
+        if (config.threadCount > 1)
+        {
+            simulation.simulateDayThreadPool(day);
+        }
+        else
+        {
+            simulation.simulateDay(day);
+        }
+
         summary.daysSimulated = day;
         updatePeak(day);
     }
@@ -181,7 +190,8 @@ void ParameterSweep::run(
                     parameters.beta,
                     parameters.vaccination,
                     parameters.seed,
-                    parameters.runId
+                    parameters.runId,
+                    baseConfig.threadCount
                 );
 
                 *completedAt = std::chrono::steady_clock::now();

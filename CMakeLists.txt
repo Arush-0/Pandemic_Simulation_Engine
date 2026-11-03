@@ -36,3 +36,7 @@ target_link_libraries(simulation_tests simulation)
 enable_testing()
 
 add_test(NAME BasicSimulationTests COMMAND simulation_tests)
+
+# Part D: Performance benchmark
+add_executable(performance_benchmark src/benchmark.cpp)
+target_link_libraries(performance_benchmark simulation)
