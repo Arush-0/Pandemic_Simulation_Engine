@@ -16,6 +16,8 @@ add_library(simulation
     src/CSVWriter.cpp
     src/CLI.cpp
     src/ThreadPool.cpp
+    src/SnapshotWriter.cpp
+    src/ParameterSweep.cpp
 )
 add_executable(pandemic_sim
     src/main.cpp

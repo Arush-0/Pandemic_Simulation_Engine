@@ -727,6 +727,12 @@ void Simulation::simulateDayThreadPool(std::uint64_t day)
     std::swap(currentGrid, nextGrid);
 }
 
+// Return an independent copy of the current grid for snapshot writing.
+Grid Simulation::getGridSnapshot() const
+{
+    return currentGrid;
+}
+
 // Check whether any infections remain.
 bool Simulation::hasInfections() const
 {

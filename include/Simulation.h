@@ -27,6 +27,12 @@ struct SimulationConfig {
     double lockdownOffThreshold = 0.005;
 
     std::uint64_t seed = 42;
+
+    // Part C: Snapshot configuration.
+    int snapshotInterval = 0;
+    bool asyncSnapshots = false;
+    int maxPendingSnapshots = 2;
+    int ioLatencyMs = 0;
 };
 
 struct PopulationCounts {
@@ -63,6 +69,9 @@ public:
     explicit Simulation(const SimulationConfig& cfg);
 
     void initialize();
+
+    // Return an independent copy for snapshot writing.
+    Grid getGridSnapshot() const;
 
     PopulationCounts countPopulation() const;
 

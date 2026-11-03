@@ -4,6 +4,38 @@
 #include <stdexcept>
 #include <string>
 #include <limits>
+#include <sstream>
+#include <vector>
+
+
+// Split a comma-separated command-line value.
+template <typename T>
+static std::vector<T> parseCommaSeparated(const std::string& value)
+{
+    std::vector<T> values;
+    std::stringstream stream(value);
+    std::string item;
+
+    while (std::getline(stream, item, ','))
+    {
+        if (item.empty())
+            throw std::invalid_argument("Empty item in comma-separated list.");
+
+        std::stringstream itemStream(item);
+        T parsedValue{};
+        char extra;
+
+        if (!(itemStream >> parsedValue) || (itemStream >> extra))
+            throw std::invalid_argument("Invalid item: " + item);
+
+        values.push_back(parsedValue);
+    }
+
+    if (values.empty())
+        throw std::invalid_argument("Comma-separated list cannot be empty.");
+
+    return values;
+}
 
 // Display available command-line options.
 static void printHelp() {
@@ -29,6 +61,17 @@ static void printHelp() {
         << "  --lockdown-on <value>  Lockdown activation threshold (default: 0.02)\n"
         << "  --lockdown-off <value> Lockdown deactivation threshold (default: 0.005)\n"
         << "  --output <filename>    CSV output file\n"
+        << "  --snapshot-interval <K> Save a snapshot every K days (0 disables snapshots)\n"
+        << "  --async-snapshots      Write snapshots asynchronously\n"
+        << "  --max-pending-snapshots <Q> Maximum pending async snapshot writes (default: 2)\n"
+        << "  --io-latency <MS>      Artificial delay per snapshot write in milliseconds\n"
+        << "  --sweep                Run parameter sweep mode\n"
+        << "  --sweep-betas <LIST>   Comma-separated beta values\n"
+        << "  --sweep-vaccinations <LIST> Comma-separated vaccination fractions\n"
+        << "  --sweep-seeds <LIST>   Comma-separated random seeds\n"
+        << "  --sweep-concurrency <R> Maximum simultaneous simulations (default: 4)\n"
+        << "  --sweep-time-limit <S> Time limit in seconds (0 means unlimited)\n"
+        << "  --sweep-output <FILE>  Sweep summary CSV (default: results/sweep.csv)\n"
         << "  --help                 Display this help message\n";
 }
 
@@ -37,10 +80,12 @@ void parseCommandLine(
     int argc,
     char* argv[],
     SimulationConfig& config,
-    std::string& outputFile
+    std::string& outputFile,
+    SweepConfig& sweepConfig
 ) {
 
     outputFile = "results/sequential.csv";
+    sweepConfig.outputFile = "results/sweep.csv";
 
     for (int i = 1; i < argc; ++i) {
 
@@ -49,6 +94,18 @@ void parseCommandLine(
         if (option == "--help") {
             printHelp();
             std::exit(0);
+        }
+
+        // Boolean flag: no value is required.
+        if (option == "--async-snapshots") {
+            config.asyncSnapshots = true;
+            continue;
+        }
+
+        // Boolean flag: enable parameter sweep mode.
+        if (option == "--sweep") {
+            sweepConfig.enabled = true;
+            continue;
         }
 
         // Every other option requires a value.
@@ -113,6 +170,36 @@ void parseCommandLine(
             else if (option == "--output") {
                 outputFile = value;
             }
+            else if (option == "--snapshot-interval") {
+                config.snapshotInterval = std::stoi(value);
+            }
+            else if (option == "--max-pending-snapshots") {
+                config.maxPendingSnapshots = std::stoi(value);
+            }
+            else if (option == "--io-latency") {
+                config.ioLatencyMs = std::stoi(value);
+            }
+            else if (option == "--sweep-betas") {
+                sweepConfig.betaValues =
+                    parseCommaSeparated<double>(value);
+            }
+            else if (option == "--sweep-vaccinations") {
+                sweepConfig.vaccinationValues =
+                    parseCommaSeparated<double>(value);
+            }
+            else if (option == "--sweep-seeds") {
+                sweepConfig.seeds =
+                    parseCommaSeparated<std::uint64_t>(value);
+            }
+            else if (option == "--sweep-concurrency") {
+                sweepConfig.concurrency = std::stoi(value);
+            }
+            else if (option == "--sweep-time-limit") {
+                sweepConfig.timeLimitSeconds = std::stoi(value);
+            }
+            else if (option == "--sweep-output") {
+                sweepConfig.outputFile = value;
+            }
             else {
                 throw std::invalid_argument(
                     "Unknown option: " + option
@@ -151,4 +238,28 @@ void parseCommandLine(
         );
     }
 
+    if (config.snapshotInterval < 0) {
+        throw std::invalid_argument("Snapshot interval cannot be negative.");
+    }
+
+    if (config.maxPendingSnapshots <= 0) {
+        throw std::invalid_argument("Maximum pending snapshots must be positive.");
+    }
+
+    if (config.ioLatencyMs < 0) {
+        throw std::invalid_argument("I/O latency cannot be negative.");
+    }
+
+
+    if (sweepConfig.concurrency <= 0) {
+        throw std::invalid_argument(
+            "Sweep concurrency must be positive."
+        );
+    }
+
+    if (sweepConfig.timeLimitSeconds < 0) {
+        throw std::invalid_argument(
+            "Sweep time limit cannot be negative."
+        );
+    }
 }

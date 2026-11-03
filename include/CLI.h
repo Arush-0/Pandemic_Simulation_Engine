@@ -2,6 +2,7 @@
 #define CLI_H
 
 #include "Simulation.h"
+#include "ParameterSweep.h"
 
 #include <string>
 
@@ -10,7 +11,8 @@ void parseCommandLine(
     int argc,
     char* argv[],
     SimulationConfig& config,
-    std::string& outputFile
+    std::string& outputFile,
+    SweepConfig& sweepConfig
 );
 
 #endif
