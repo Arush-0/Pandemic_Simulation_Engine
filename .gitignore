@@ -1,0 +1,16 @@
+# Build directory
+build/
+
+# Object files
+*.o
+
+# Executables
+test_simulation
+pandemic_sim
+simulation_tests
+
+# Generated results
+results/*.csv
+
+# Generated snapshots
+snapshots/

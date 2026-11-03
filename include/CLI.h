@@ -1,0 +1,16 @@
+#ifndef CLI_H
+#define CLI_H
+
+#include "Simulation.h"
+
+#include <string>
+
+// Parses command-line arguments and updates simulation configuration.
+void parseCommandLine(
+    int argc,
+    char* argv[],
+    SimulationConfig& config,
+    std::string& outputFile
+);
+
+#endif
