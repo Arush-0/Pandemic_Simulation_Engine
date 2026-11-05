@@ -86,7 +86,7 @@ This organization helped us maintain and develop each part separately.
 
 ## 2. Problem Formulation and Mathematical Model
 ### 2.1 Population Grid
-We represent the population using a two-dimensional grid of size \(N \times N\). Each cell represents one individual.
+We represent the population using a two-dimensional grid of size $N \times N$. Each cell represents one individual.
 
 
 For example, a grid of size 1000 × 1000 contains 1,000,000 individuals.
@@ -112,24 +112,24 @@ The grid does not wrap around. This means that cells at the boundaries have fewe
 The possibility of infection depends on the number of infected neighbours around a susceptible person.
 
 
-If a susceptible person has \(k\) infected neighbours, the probability of getting infected is calculated using:
+If a susceptible person has $k$ infected neighbours, the probability of getting infected is calculated using:
 
 
-\[
+$$
 
 P(k)=1-(1-\beta_{\mathrm{eff}})^k
 
-\]
+$$
 
 
 Where:
 
 
-- \(P(k)\) is the probability of infection.
+- $P(k)$ is the probability of infection.
 
-- \(k\) is the number of infected neighbours.
+- $k$ is the number of infected neighbours.
 
-- \(\beta_{\mathrm{eff}}\) is the effective infection probability.
+- $\beta_{\mathrm{eff}}$ is the effective infection probability.
 
 
 As the number of infected neighbours increases, the chance of infection also increases.
@@ -145,7 +145,7 @@ The infection probability can change depending on whether masks and lockdown are
 It is calculated as:
 
 
-\[
+$$
 
 \beta_{\mathrm{eff}} =
 
@@ -159,37 +159,37 @@ It is calculated as:
 
 \end{cases}
 
-\]
+$$
 
 
 Here:
 
 
-- \(\beta\) represents the basic infection probability.
+- $\beta$ represents the basic infection probability.
 
-- \(m\) represents the mask multiplier.
+- $m$ represents the mask multiplier.
 
-- \(\lambda\) represents the lockdown multiplier.
+- $\lambda$ represents the lockdown multiplier.
 
 
 When masks are enabled, the mask multiplier changes the infection probability. When lockdown is active, the lockdown multiplier further reduces it.
 
 
-For example, with \(\beta=0.08\), \(m=1\) and \(\lambda=0.3\):
+For example, with $\beta=0.08$, $m=1$ and $\lambda=0.3$:
 
 
-\[
+$$
 
 \beta_{\mathrm{eff}}=0.08 \times 1 \times 0.3
 
-\]
+$$
 
 
-\[
+$$
 
 \beta_{\mathrm{eff}}=0.024
 
-\]
+$$
 
 
 This means that the effective infection probability becomes lower when lockdown is active.
@@ -213,25 +213,25 @@ Vaccinated, recovered and deceased individuals do not become susceptible again i
 The main state transitions are:
 
 
-\[
+$$
 
 S \rightarrow I
 
-\]
+$$
 
 
-\[
+$$
 
 I \rightarrow R
 
-\]
+$$
 
 
-\[
+$$
 
 I \rightarrow D
 
-\]
+$$
 
 
 ### 2.5 Vaccination
@@ -272,7 +272,7 @@ The following table shows the default values used in the simulation.
 |---|---:|
 | Grid size | 1000 × 1000 |
 | Maximum simulation days | 200 |
-| Infection probability (\(\beta\)) | 0.08 |
+| Infection probability ($\beta$) | 0.08 |
 | Infection duration | 7 days |
 | Mortality probability | 0.01 |
 | Initially infected individuals | 10 |
@@ -315,7 +315,7 @@ This structure keeps the code organized and makes it easier to maintain and exte
 
 
 ### 3.3 Population Initialization
-At the beginning of the simulation, a square grid of size \(N \times N\) is created. Each cell represents one individual in the population.
+At the beginning of the simulation, a square grid of size $N \times N$ is created. Each cell represents one individual in the population.
 
 
 Initially, all individuals are susceptible. The program then uses the configured vaccination fraction to select individuals who will start in the Vaccinated state. After vaccination, the required number of susceptible individuals are selected and marked as Infected.
@@ -342,17 +342,17 @@ The simulation updates the health status of every individual once per day. Each 
 For every susceptible individual, the program checks the eight surrounding cells (including diagonal neighbours). Neighbours outside the grid are ignored.
 
 
-If the number of infected neighbours is \(k\), the infection probability is calculated as:
+If the number of infected neighbours is $k$, the infection probability is calculated as:
 
 
-\[
+$$
 
 P(\text{infection}) = 1-(1-\beta_{\text{effective}})^k
 
-\]
+$$
 
 
-Here, \(\beta_{\text{effective}}\) represents the effective infection probability after considering the configured mask and lockdown factors.
+Here, $\beta_{\text{effective}}$ represents the effective infection probability after considering the configured mask and lockdown factors.
 
 
 A deterministic random value is generated for each cell and day. The individual becomes infected if this value is smaller than the calculated infection probability.
@@ -389,17 +389,17 @@ The simulation supports both mask and lockdown effects.
 The effective infection probability is initially calculated as:
 
 
-\[
+$$
 
 \beta_{\text{effective}} = \beta \times \text{maskMultiplier}
 
-\]
+$$
 
 
 When lockdown is active, it is further modified:
 
 
-\[
+$$
 
 \beta_{\text{effective}} =
 
@@ -407,7 +407,7 @@ When lockdown is active, it is further modified:
 
 \times \text{lockdownMultiplier}
 
-\]
+$$
 
 
 The lockdown mechanism uses two thresholds:
@@ -600,11 +600,11 @@ We tested different thread counts to understand how the number of workers affect
 The assignment considers the following thread counts:
 
 
-\[
+$$
 
 T = 1, 2, 3, 4, 7, 8, 16
 
-\]
+$$
 
 
 The purpose is to compare the sequential execution time with parallel execution and observe how performance changes as more threads are used.
@@ -758,7 +758,7 @@ The main trade-off is additional memory usage because a separate copy of the gri
 Asynchronous operations need proper management because background tasks may take longer to finish.
 
 
-We use a queue limit, represented by \(Q\), to control the maximum number of pending snapshot-writing tasks.
+We use a queue limit, represented by $Q$, to control the maximum number of pending snapshot-writing tasks.
 
 
 The queue limit helps prevent too many snapshot tasks from accumulating in memory.
@@ -783,9 +783,9 @@ Instead of running every configuration manually, we use a parameter-sweep compon
 Each run can use a different combination of parameters, such as:
 
 
-- Infection probability (\(\beta\)).
+- Infection probability ($\beta$).
 
-- Vaccination fraction (\(v\)).
+- Vaccination fraction ($v$).
 
 - Random seed.
 
@@ -868,14 +868,14 @@ We used the following metrics to understand the performance of the simulation.
 Speedup tells us how much faster a parallel program runs compared with its sequential version.
 
 
-\[
+$$
 
 S(p)=\frac{T_1}{T_p}
 
-\]
+$$
 
 
-Here, \(T_1\) is the execution time using one thread and \(T_p\) is the execution time using \(p\) threads.
+Here, $T_1$ is the execution time using one thread and $T_p$ is the execution time using $p$ threads.
 
 
 **2. Parallel Efficiency**
@@ -884,11 +884,11 @@ Here, \(T_1\) is the execution time using one thread and \(T_p\) is the executio
 Efficiency tells us how effectively the available threads are being used.
 
 
-\[
+$$
 
 E(p)=\frac{S(p)}{p}
 
-\]
+$$
 
 
 A higher efficiency means that the threads are being used more effectively.
@@ -900,14 +900,14 @@ A higher efficiency means that the threads are being used more effectively.
 Amdahl's law explains that the speedup of a program is limited by the portion of work that cannot be parallelized.
 
 
-\[
+$$
 
 S(p)=\frac{1}{f+\frac{1-f}{p}}
 
-\]
+$$
 
 
-Here, \(f\) represents the serial fraction of the program.
+Here, $f$ represents the serial fraction of the program.
 
 
 **4. Gustafson's Law**
@@ -916,11 +916,11 @@ Here, \(f\) represents the serial fraction of the program.
 Gustafson's law explains how speedup can improve when the problem size increases with the number of processors.
 
 
-\[
+$$
 
 S(p)=p-f(p-1)
 
-\]
+$$
 
 
 **5. Karp–Flatt Metric**
@@ -929,11 +929,11 @@ S(p)=p-f(p-1)
 The Karp–Flatt metric helps estimate the effective serial portion of a program from its measured speedup.
 
 
-\[
+$$
 
 e=\frac{1/S-1/p}{1-1/p}
 
-\]
+$$
 
 
 These formulas help us understand not only how much faster the program becomes, but also how efficiently the available processing resources are being used.
@@ -1126,9 +1126,9 @@ Instead of focusing on completing one simulation as quickly as possible, the obj
 
 The reported throughput values correspond to 32 completed simulation runs per configuration (for example, 32 / 75.575 = 0.4234 runs/second). Throughput is calculated as:
 
-\[
+$$
 \text{Throughput} = \frac{\text{Number of completed runs}}{\text{Total elapsed time}}
-\]
+$$
 
 The 32-run count should match the experiment logs; retain this value only if the logs confirm that all 32 runs completed in each configuration.
 
@@ -1265,7 +1265,7 @@ This experiment gives us a baseline for comparing the effects of other parameter
 
 
 ### 7.3 E2 — Effect of Infection Probability
-In this experiment, we changed the infection probability \(\beta\) while keeping the other parameters fixed.
+In this experiment, we changed the infection probability $\beta$ while keeping the other parameters fixed.
 
 
 The purpose was to understand how the infection probability affects the speed and overall size of an epidemic.
@@ -1273,7 +1273,7 @@ The purpose was to understand how the infection probability affects the speed an
 
 **Experimental results:**
 
-| Infection probability (\(\beta\)) | Peak infected fraction | Total infected | Total deaths | Completed runs |
+| Infection probability ($\beta$) | Peak infected fraction | Total infected | Total deaths | Completed runs |
 |---:|---:|---:|---:|---:|
 | 0.02 | 0.0088% | 52.11 | 0.56 | 9/9 |
 | 0.03 | 0.0160% | 259.22 | 2.22 | 9/9 |
@@ -1287,11 +1287,11 @@ The purpose was to understand how the infection probability affects the speed an
 
 - At lower infection probabilities, the epidemic remained relatively small.
 
-- Increasing \(\beta\) generally increased the peak infected fraction and the number of infected people.
+- Increasing $\beta$ generally increased the peak infected fraction and the number of infected people.
 
 - The results show a clear difference between the lower infection probabilities and the higher values.
 
-- For \(\beta=0.04\), only 4 out of 10 runs completed. Therefore, its reported averages are based only on completed runs and may be biased; they should not be compared directly with the fully completed groups as if all 10 runs had finished.
+- For $\beta=0.04$, only 4 out of 10 runs completed. Therefore, its reported averages are based only on completed runs and may be biased; they should not be compared directly with the fully completed groups as if all 10 runs had finished.
 
 
 The experiment shows that infection probability has a major effect on epidemic behaviour. Even a change in this parameter can lead to a considerably different outcome.
