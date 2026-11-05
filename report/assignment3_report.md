@@ -115,11 +115,11 @@ The possibility of infection depends on the number of infected neighbours around
 If a susceptible person has $k$ infected neighbours, the probability of getting infected is calculated using:
 
 
-$$
+```math
 
 P(k)=1-(1-\beta_{\mathrm{eff}})^k
 
-$$
+```
 
 
 Where:
@@ -145,7 +145,7 @@ The infection probability can change depending on whether masks and lockdown are
 It is calculated as:
 
 
-$$
+```math
 
 \beta_{\mathrm{eff}} =
 
@@ -159,7 +159,7 @@ $$
 
 \end{cases}
 
-$$
+```
 
 
 Here:
@@ -178,18 +178,18 @@ When masks are enabled, the mask multiplier changes the infection probability. W
 For example, with $\beta=0.08$, $m=1$ and $\lambda=0.3$:
 
 
-$$
+```math
 
 \beta_{\mathrm{eff}}=0.08 \times 1 \times 0.3
 
-$$
+```
 
 
-$$
+```math
 
 \beta_{\mathrm{eff}}=0.024
 
-$$
+```
 
 
 This means that the effective infection probability becomes lower when lockdown is active.
@@ -213,25 +213,25 @@ Vaccinated, recovered and deceased individuals do not become susceptible again i
 The main state transitions are:
 
 
-$$
+```math
 
 S \rightarrow I
 
-$$
+```
 
 
-$$
+```math
 
 I \rightarrow R
 
-$$
+```
 
 
-$$
+```math
 
 I \rightarrow D
 
-$$
+```
 
 
 ### 2.5 Vaccination
@@ -345,11 +345,11 @@ For every susceptible individual, the program checks the eight surrounding cells
 If the number of infected neighbours is $k$, the infection probability is calculated as:
 
 
-$$
+```math
 
 P(\text{infection}) = 1-(1-\beta_{\text{effective}})^k
 
-$$
+```
 
 
 Here, $\beta_{\text{effective}}$ represents the effective infection probability after considering the configured mask and lockdown factors.
@@ -389,17 +389,17 @@ The simulation supports both mask and lockdown effects.
 The effective infection probability is initially calculated as:
 
 
-$$
+```math
 
 \beta_{\text{effective}} = \beta \times \text{maskMultiplier}
 
-$$
+```
 
 
 When lockdown is active, it is further modified:
 
 
-$$
+```math
 
 \beta_{\text{effective}} =
 
@@ -407,7 +407,7 @@ $$
 
 \times \text{lockdownMultiplier}
 
-$$
+```
 
 
 The lockdown mechanism uses two thresholds:
@@ -600,11 +600,11 @@ We tested different thread counts to understand how the number of workers affect
 The assignment considers the following thread counts:
 
 
-$$
+```math
 
 T = 1, 2, 3, 4, 7, 8, 16
 
-$$
+```
 
 
 The purpose is to compare the sequential execution time with parallel execution and observe how performance changes as more threads are used.
@@ -868,11 +868,11 @@ We used the following metrics to understand the performance of the simulation.
 Speedup tells us how much faster a parallel program runs compared with its sequential version.
 
 
-$$
+```math
 
 S(p)=\frac{T_1}{T_p}
 
-$$
+```
 
 
 Here, $T_1$ is the execution time using one thread and $T_p$ is the execution time using $p$ threads.
@@ -884,11 +884,11 @@ Here, $T_1$ is the execution time using one thread and $T_p$ is the execution ti
 Efficiency tells us how effectively the available threads are being used.
 
 
-$$
+```math
 
 E(p)=\frac{S(p)}{p}
 
-$$
+```
 
 
 A higher efficiency means that the threads are being used more effectively.
@@ -900,11 +900,11 @@ A higher efficiency means that the threads are being used more effectively.
 Amdahl's law explains that the speedup of a program is limited by the portion of work that cannot be parallelized.
 
 
-$$
+```math
 
 S(p)=\frac{1}{f+\frac{1-f}{p}}
 
-$$
+```
 
 
 Here, $f$ represents the serial fraction of the program.
@@ -916,11 +916,11 @@ Here, $f$ represents the serial fraction of the program.
 Gustafson's law explains how speedup can improve when the problem size increases with the number of processors.
 
 
-$$
+```math
 
 S(p)=p-f(p-1)
 
-$$
+```
 
 
 **5. Karp–Flatt Metric**
@@ -929,11 +929,11 @@ $$
 The Karp–Flatt metric helps estimate the effective serial portion of a program from its measured speedup.
 
 
-$$
+```math
 
 e=\frac{1/S-1/p}{1-1/p}
 
-$$
+```
 
 
 These formulas help us understand not only how much faster the program becomes, but also how efficiently the available processing resources are being used.
@@ -1126,9 +1126,9 @@ Instead of focusing on completing one simulation as quickly as possible, the obj
 
 The reported throughput values correspond to 32 completed simulation runs per configuration (for example, 32 / 75.575 = 0.4234 runs/second). Throughput is calculated as:
 
-$$
+```math
 \text{Throughput} = \frac{\text{Number of completed runs}}{\text{Total elapsed time}}
-$$
+```
 
 The 32-run count should match the experiment logs; retain this value only if the logs confirm that all 32 runs completed in each configuration.
 
