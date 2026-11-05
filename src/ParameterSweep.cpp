@@ -1,3 +1,5 @@
+// Name: Arush Samanth
+// Roll Number: MT26030
 #include "ParameterSweep.h"
 
 #include <chrono>
