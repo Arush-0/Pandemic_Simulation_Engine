@@ -1,3 +1,5 @@
+// Name: Arush Samanth
+// Roll Number: MT26030
 #ifndef RANDOM_H
 #define RANDOM_H
 
