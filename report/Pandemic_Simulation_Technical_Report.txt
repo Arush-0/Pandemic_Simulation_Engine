@@ -1,5 +1,4 @@
-
-CSE600 — Assignment 3
+# Pandemic Simulation Engine — Technical Report
 Parallel and Asynchronous Simulation of Pandemic Spread
 Student Name: Arush Samanth  
 
@@ -9,36 +8,35 @@ Programme: M.Tech, Computer Science and Engineering
 
 Institution: IIIT Delhi  
 
-Assignment Date: 30 October 2026
 
 Abstract
-In this assignment, we developed a computer-based simulation to understand how a disease spreads through a population. The population is represented as a two-dimensional grid, where each cell represents one person. Every person can be in one of five states: Susceptible (S), Infected (I), Recovered (R), Vaccinated (V) or Deceased (D).
+In this project, we developed a computer-based simulation to understand how a disease spreads through a population. The population is represented as a two-dimensional grid, where each cell represents one person. Every person can be in one of five states: Susceptible (S), Infected (I), Recovered (R), Vaccinated (V) or Deceased (D).
 
 We started with a basic single-threaded implementation and gradually extended it using parallel and asynchronous programming. We also performed different experiments to understand how the simulation behaves when we change parameters such as infection probability, vaccination rate and lockdown settings.
 
-Along with studying disease spread, we measured how different programming techniques affect execution time and overall performance. This report explains our implementation, experiments, results and the observations made during each part of the assignment.
+Along with studying disease spread, we measured how different programming techniques affect execution time and overall performance. This report explains our implementation, experiments, results and the observations made during each part of the project.
 
 1. Introduction
-The main aim of this assignment is to simulate how an infectious disease spreads among people and understand how parallel programming can make such simulations faster.
+The main aim of this project is to simulate how an infectious disease spreads among people and understand how parallel programming can make such simulations faster.
 
 For this, we use a two-dimensional grid in which every cell represents one person. Each person can interact with the eight people surrounding them. If some of these neighbours are infected, a susceptible person may also become infected based on the infection probability.
 
 We first implemented the simulation using a single thread. After that, we introduced multiple threads and asynchronous operations to improve performance and handle tasks such as saving simulation snapshots.
 
-The assignment is divided into five parts:
+The system is organized into five technical components:
 
-Part A — Sequential Simulation: Building the basic simulation, accepting input parameters and saving daily results in a CSV file.
+Sequential Simulation — Sequential Simulation: Building the basic simulation, accepting input parameters and saving daily results in a CSV file.
 
-Part B — Parallel Simulation: Using multiple threads and different ways of dividing the grid to perform the simulation faster.
+Parallel Execution — Parallel Simulation: Using multiple threads and different ways of dividing the grid to perform the simulation faster.
 
-Part C — Asynchronous Operations: Saving simulation snapshots in the background and running multiple parameter experiments asynchronously.
+Asynchronous Processing — Asynchronous Operations: Saving simulation snapshots in the background and running multiple parameter experiments asynchronously.
 
-Part D — Performance Evaluation: Comparing execution times, speedup, efficiency, scheduling methods and snapshot performance.
+Performance Benchmarking — Performance Evaluation: Comparing execution times, speedup, efficiency, scheduling methods and snapshot performance.
 
-Part E — Epidemic Experiments: Studying how infection probability, vaccination, masks and lockdown affect the spread of the disease.
+Epidemiological Analysis — Epidemic Experiments: Studying how infection probability, vaccination, masks and lockdown affect the spread of the disease.
 
 1.1 Objectives
-The main objectives of this assignment are:
+The main objectives of this project are:
 
 To build a simulation that represents the spread of a disease over a population.
 
@@ -55,14 +53,14 @@ To understand how factors such as vaccination and infection probability affect d
 To compare the simulation results with standard epidemic models.
 
 1.2 Project Organization
-We maintained separate Git branches for the different parts of the assignment. Each branch contains the implementation related to that particular part.
+We maintained separate Git branches for the different technical components. Each branch contains the implementation related to that particular part.
 
-Git Branch	Assignment Part
-main	Part A
-Part-B	Part B
-Part-C	Part C
-Part-D	Part D
-Part-E	Part E
+Git Branch	Technical Component
+main	Sequential Simulation
+feature/parallel-execution	Parallel Execution
+feature/asynchronous-processing	Asynchronous Processing
+analysis/performance-benchmarking	Performance Benchmarking
+analysis/epidemiological-modelling	Epidemiological Analysis
 This organization helped us maintain and develop each part separately.
 
 2. Problem Formulation and Mathematical Model
@@ -288,11 +286,11 @@ Lockdown deactivation threshold	0.005
 Random seed	42
 The random seed is used to make the simulation reproducible. Running the simulation again with the same seed and configuration allows us to reproduce the same random outcomes.
 
-Configuration note: The 200-day value is the default simulation limit. Some experiments may use an explicitly overridden limit. In particular, the Part E baseline reports an average of 1,322 simulated days, so it cannot be described as a run using the 200-day default. The exact override used for the Part E runs should be taken from the experiment command or configuration file; the average number of days completed is not itself the configured maximum.
+Configuration note: The 200-day value is the default simulation limit. Some experiments may use an explicitly overridden limit. In particular, the Epidemiological Analysis baseline reports an average of 1,322 simulated days, so it cannot be described as a run using the 200-day default. The exact override used for the Epidemiological Analysis runs should be taken from the experiment command or configuration file; the average number of days completed is not itself the configured maximum.
 
-3. Part A — Sequential Simulation
+3. Sequential Simulation — Sequential Simulation
 3.1 Overview
-In Part A, we developed the basic version of the pandemic simulation using a single thread.
+In Sequential Simulation, we developed the basic version of the pandemic simulation using a single thread.
 
 The main purpose of this part was to make sure that the simulation works correctly before improving it with parallel programming.
 
@@ -455,16 +453,16 @@ Output CSV filename.
 
 The command-line interface validates the supplied arguments and reports errors for invalid values, missing arguments, or unknown options. This allows experiments to be performed with different configurations without changing the source code.
 
-3.9 Part A Summary
-Part A provides the sequential reference implementation of the pandemic simulation. It establishes the basic population model, disease progression rules, deterministic random-number generation, double-buffered updates, and CSV-based result recording.
+3.9 Sequential Simulation Summary
+Sequential Simulation provides the sequential reference implementation of the pandemic simulation. It establishes the basic population model, disease progression rules, deterministic random-number generation, double-buffered updates, and CSV-based result recording.
 
-This implementation serves as the baseline for comparing the parallel and asynchronous versions developed in the later parts of the assignment.
+This implementation serves as the baseline for comparing the parallel and asynchronous versions developed in the later development stages.
 
-4. Part B — Parallel Simulation
+4. Parallel Execution — Parallel Simulation
 4.1 Overview
-In Part A, the simulation processed the entire grid using a single thread. This means that only one part of the grid was updated at a time.
+In Sequential Simulation, the simulation processed the entire grid using a single thread. This means that only one part of the grid was updated at a time.
 
-In Part B, we extended the implementation to use multiple threads so that different parts of the grid could be processed simultaneously.
+In Parallel Execution, we extended the implementation to use multiple threads so that different parts of the grid could be processed simultaneously.
 
 The main idea is to divide the grid into smaller portions and assign these portions to different threads. This allows multiple cells to be updated at the same time and can reduce the overall execution time.
 
@@ -548,7 +546,7 @@ Each method has different memory-access and scheduling characteristics, which ca
 4.6 Thread Count Experiments
 We tested different thread counts to understand how the number of workers affects execution time.
 
-The assignment considers the following thread counts:
+The experiments evaluate the following thread counts:
 
 T
 =
@@ -568,7 +566,7 @@ T
 T=1,2,3,4,7,8,16
 The purpose is to compare the sequential execution time with parallel execution and observe how performance changes as more threads are used.
 
-The strong-scaling experiment in Part D uses a separate set of thread counts (1, 2, 4, 8, 14 and 28), as reported in Section 6.3. These values should not be confused with the thread-count set listed here for the Part B experiments.
+The strong-scaling experiment in Performance Benchmarking uses a separate set of thread counts (1, 2, 4, 8, 14 and 28), as reported in Section 6.3. These values should not be confused with the thread-count set listed here for the Parallel Execution experiments.
 
 Adding more threads does not always guarantee faster execution because thread management, synchronization and memory access also require time.
 
@@ -597,16 +595,16 @@ Matching daily population counts and checksums provide evidence that the paralle
 
 The checksum is particularly useful because it helps detect differences in the underlying grid state, even when the total population counts happen to match.
 
-4.8 Part B Conclusion
-Part B extends the sequential simulation by introducing multiple threads and different ways of distributing grid work.
+4.8 Parallel Execution Conclusion
+Parallel Execution extends the sequential simulation by introducing multiple threads and different ways of distributing grid work.
 
 We explored both thread-per-day execution and a reusable thread pool. We also considered row strips, square blocks and interleaved rows as different ways of dividing the grid.
 
 The main learning from this part is that parallel performance depends not only on the number of threads but also on how work is divided and scheduled. Correct synchronization and validation are equally important.
 
-5. Part C — Asynchronous Operations
+5. Asynchronous Processing — Asynchronous Operations
 5.1 Overview
-In Part C, we extended the simulation to handle some tasks in the background instead of making the main simulation wait for them.
+In Asynchronous Processing, we extended the simulation to handle some tasks in the background instead of making the main simulation wait for them.
 
 We focused on two main features:
 
@@ -687,7 +685,7 @@ Q, to control the maximum number of pending snapshot-writing tasks.
 
 The queue limit helps prevent too many snapshot tasks from accumulating in memory.
 
-The assignment also introduces an artificial I/O delay through the --io-latency parameter. This helps us study how the system behaves when writing takes additional time.
+The implementation also supports an artificial I/O delay through the --io-latency parameter. This helps us study how the system behaves when writing takes additional time.
 
 At the end of the simulation, pending snapshot tasks must be completed, and writing failures must be reported.
 
@@ -727,7 +725,7 @@ The order in which runs finish does not necessarily match the order in which the
 
 Reporting results as soon as each run finishes can make the experiment more responsive because we do not need to wait for a slower run before displaying completed results.
 
-The assignment also considers a time limit for parameter sweeps.
+A configurable time limit is also supported for parameter sweeps.
 
 When the time limit is reached:
 
@@ -741,18 +739,18 @@ Missing or unfinished runs should be reported.
 
 This helps prevent the program from treating incomplete experiments as successful results.
 
-5.7 Part C Conclusion
-Part C introduced asynchronous operations into the simulation.
+5.7 Asynchronous Processing Conclusion
+Asynchronous Processing introduced asynchronous operations into the simulation.
 
 Asynchronous snapshot writing allows file operations to happen in the background, reducing unnecessary waiting in the main simulation. Copying the grid ensures that saved snapshots remain consistent even when the simulation continues running.
 
 The parameter-sweep component makes it easier to run and compare different epidemic configurations. It also introduces important considerations such as task completion order, queue limits and handling incomplete runs.
 
-Overall, this part demonstrates how asynchronous programming can improve the organization and execution of longer simulation workloads.
+Overall, this module demonstrates how asynchronous programming can improve the organization and execution of longer simulation workloads.
 
-6. Part D — Performance Evaluation
+6. Performance Benchmarking — Performance Evaluation
 6.1 Overview
-In Part D, we focused on measuring the performance of our simulation under different conditions.
+In Performance Benchmarking, we focused on measuring the performance of our simulation under different conditions.
 
 The main purpose was to understand how execution time changes when we increase the number of threads, change the way work is divided or run multiple simulations at the same time.
 
@@ -1102,8 +1100,8 @@ Queue size does not always improve performance, because its effect depends on th
 
 Overall, asynchronous snapshot writing is useful when saving snapshots would otherwise make the simulation wait for a long time.
 
-6.10 Part D Conclusion
-Part D helped us understand that simulation performance depends on several factors, not just the number of threads.
+6.10 Performance Benchmarking Conclusion
+Performance Benchmarking helped us understand that simulation performance depends on several factors, not just the number of threads.
 
 Strong scaling showed that adding threads improves execution time up to a point, after which the benefit becomes smaller. Weak scaling showed that increasing the problem size can increase execution time even when the work per thread remains approximately constant.
 
@@ -1113,9 +1111,9 @@ Finally, asynchronous snapshot writing reduced the impact of I/O delays compared
 
 These experiments show why it is important to select the right parallel strategy according to the size and type of workload.
 
-7. Part E — Epidemic Behaviour and Analysis
+7. Epidemiological Analysis — Epidemic Behaviour and Analysis
 7.1 Overview
-In Part E, we studied how different parameters affect the spread of the disease.
+In Epidemiological Analysis, we studied how different parameters affect the spread of the disease.
 
 The main objective was to understand how infection probability, vaccination, masks and lockdown measures change the behaviour of an epidemic.
 
@@ -1299,8 +1297,8 @@ This creates a slower and more localized pattern of infection. It also explains 
 
 The comparison shows that the assumptions used in an epidemic model can strongly affect its predicted behaviour.
 
-7.7 Part E Conclusion
-Part E helped us understand how different parameters affect the spread of an epidemic.
+7.7 Epidemiological Analysis Conclusion
+Epidemiological Analysis helped us understand how different parameters affect the spread of an epidemic.
 
 The baseline experiment showed that results can vary across random seeds. The infection probability experiment demonstrated that higher infection probability can lead to a larger outbreak. The vaccination experiment showed a strong reduction in infections as vaccination coverage increased.
 
@@ -1360,15 +1358,15 @@ This makes it possible to reproduce simulation results when the same configurati
 
 The experiments also generated CSV files containing simulation results and performance measurements. These files can be used to verify the results and generate graphs.
 
-The project uses separate Git branches for the different assignment parts:
+The project uses separate Git branches to organize its main modules:
 
 Branch	Main purpose
-main	Part A — Sequential simulation
-Part-B	Part B — Parallel simulation
-Part-C	Part C — Asynchronous operations
-Part-D	Part D — Performance evaluation
-Part-E	Part E — Epidemic analysis
-Keeping the assignment parts in separate branches makes it easier to track implementation changes and compare the work completed in each stage.
+main	Sequential Simulation — Sequential simulation
+feature/parallel-execution	Parallel Execution — Parallel simulation
+feature/asynchronous-processing	Asynchronous Processing — Asynchronous operations
+analysis/performance-benchmarking	Performance Benchmarking — Performance evaluation
+analysis/epidemiological-modelling	Epidemiological Analysis — Epidemic analysis
+Maintaining separate development branches makes implementation changes easier to track and supports independent development and evaluation of each module.
 
 8.5 Limitations
 Some limitations should be considered while interpreting the results.
@@ -1387,21 +1385,21 @@ Despite these limitations, the experiments provide a useful way to study paralle
 
 9. Conclusion and Future Improvements
 9.1 Overall Conclusion
-In this assignment, we developed a grid-based epidemic simulation and gradually extended it from a sequential implementation to parallel execution and asynchronous operations.
+In this project, we developed a grid-based epidemic simulation and gradually extended it from a sequential implementation to parallel execution and asynchronous operations.
 
-In Part A, we implemented the basic simulation using a two-dimensional grid. Each cell represented an individual and could be in one of five states: Susceptible, Infected, Recovered, Vaccinated or Dead.
+In Sequential Simulation, we implemented the basic simulation using a two-dimensional grid. Each cell represented an individual and could be in one of five states: Susceptible, Infected, Recovered, Vaccinated or Dead.
 
-In Part B, we introduced multithreading to improve simulation performance. We explored different ways of dividing the grid and compared thread-per-day execution with a thread pool.
+In Parallel Execution, we introduced multithreading to improve simulation performance. We explored different ways of dividing the grid and compared thread-per-day execution with a thread pool.
 
-In Part C, we implemented asynchronous operations for snapshot writing and parameter sweeps. This helped us study how file-writing operations and independent simulation tasks can be handled without unnecessarily blocking the main simulation.
+In Asynchronous Processing, we implemented asynchronous operations for snapshot writing and parameter sweeps. This helped us study how file-writing operations and independent simulation tasks can be handled without unnecessarily blocking the main simulation.
 
-In Part D, we performed several performance experiments. We studied strong scaling, weak scaling, chunk sizes, work distribution, independent simulation throughput and snapshot-writing overhead.
+In Performance Benchmarking, we performed several performance experiments. We studied strong scaling, weak scaling, chunk sizes, work distribution, independent simulation throughput and snapshot-writing overhead.
 
-Finally, in Part E, we studied epidemic behaviour by changing infection probability, vaccination and intervention settings. We also compared our grid-based model with the standard SIRD model.
+Finally, in Epidemiological Analysis, we studied epidemic behaviour by changing infection probability, vaccination and intervention settings. We also compared our grid-based model with the standard SIRD model.
 
 The experiments showed that parallel execution can significantly reduce simulation time, but the improvement depends on workload size, thread count and task distribution. We also observed that vaccination and other intervention settings can change the behaviour of an epidemic.
 
-Overall, this assignment helped us understand both the practical implementation of parallel programming and the importance of experimental evaluation.
+Overall, this project helped us understand both the practical implementation of parallel programming and the importance of experimental evaluation.
 
 9.2 Future Improvements
 There are several ways in which this project could be improved in the future.
@@ -1421,7 +1419,7 @@ Further performance optimization: Additional profiling could help identify bottl
 These improvements could make the simulation more efficient, scalable and useful for studying different epidemic scenarios.
 
 9.3 Final Remarks
-This assignment provided practical experience in sequential programming, multithreading, thread pools, asynchronous operations and performance analysis.
+This project provided practical experience in sequential programming, multithreading, thread pools, asynchronous operations and performance analysis.
 
 It also demonstrated that writing parallel code is not only about using more threads. Choosing the correct task division, managing synchronization and measuring performance are equally important.
 
