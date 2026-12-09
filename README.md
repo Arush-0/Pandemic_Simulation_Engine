@@ -1,69 +1,140 @@
-# Part E – Epidemic Experiments
+# Epidemiological Modelling and Experimental Analysis
 
-## Project Information
-
-- **Student Name:** Arush Samanth
-- **Roll Number:** MT26030
-- **Programme:** M.Tech, Computer Science and Engineering
-- **Institution:** IIIT Delhi
-- **Course:** CSE600
-- **Assignment:** 3
-- **Part:** E – Epidemic Experiments
+A computational epidemiology module for investigating infectious disease transmission, evaluating intervention strategies, and comparing grid-based simulation outcomes with the SIRD epidemic model.
 
 ## Overview
 
-This part focuses on conducting epidemic experiments using the pandemic spread simulation.
+This module investigates how different epidemiological parameters and intervention strategies influence the spread of infectious diseases across a simulated population.
 
-The objective is to study how different conditions and intervention strategies influence the spread of disease across the population.
+The system uses a grid-based pandemic simulation to study disease progression under different configurations and compare the resulting population-level trends.
+
+The experiments focus on infection probability, vaccination, preventive measures, lockdown interventions, and comparison with a compartmental epidemic model.
 
 ## Experimental Parameters
 
-The experiments consider different configurations, including:
+### Infection Probability
 
-- **Infection Probability:** Examines how the probability of infection affects disease transmission.
-- **Vaccination:** Studies the impact of vaccination on disease spread.
-- **Masks:** Evaluates the effect of mask-related interventions.
-- **Lockdown:** Examines how lockdown measures influence transmission.
+Investigates how changes in infection probability influence disease transmission and epidemic progression.
 
-## SIRD Comparison
+### Vaccination
 
-The experiments also include a comparison with the SIRD model.
+Evaluates how vaccination affects the spread of infection and the resulting population health trends.
 
-SIRD represents four population categories:
+### Mask Interventions
+
+Studies the effect of mask-related interventions on disease transmission.
+
+### Lockdown Interventions
+
+Examines how lockdown measures influence the spread of infection and epidemic progression.
+
+## Epidemiological Analysis
+
+The experiments evaluate disease progression under different parameter configurations.
+
+The generated results include:
+
+- Average epidemic progression curves.
+- Daily population statistics.
+- Seed-based experiment summaries.
+- Infection probability analysis.
+- Vaccination analysis.
+- Intervention analysis.
+
+Multiple simulation configurations and random seeds are used to study the variation in epidemic outcomes.
+
+## SIRD Model Comparison
+
+The module includes a comparison between the grid-based simulation and the SIRD epidemic model.
+
+SIRD divides the population into four compartments:
 
 - **S – Susceptible:** Individuals who can become infected.
-- **I – Infected:** Individuals currently infected.
+- **I – Infected:** Individuals currently carrying the infection.
 - **R – Recovered:** Individuals who have recovered.
 - **D – Deceased:** Individuals who have died due to the disease.
 
-## Key Objectives
+The comparison helps examine how the grid-based simulation behaves relative to a compartmental epidemic model.
 
-- Run epidemic experiments with different parameter configurations.
-- Analyse the effect of vaccination and preventive measures.
-- Compare disease spread under different intervention strategies.
-- Study the resulting population trends.
-- Compare simulation results with the SIRD model.
+## Experimental Outputs
 
-## Technologies Used
+The `results/` directory contains generated experimental data and visualizations, including:
 
-- C++
-- CMake
-- Pandemic Spread Simulation
-- Experimental Analysis
+- Epidemic progression plots.
+- Infection probability analysis.
+- Vaccination analysis.
+- Intervention analysis.
+- Grid-based versus SIRD comparison.
+- CSV summaries and experimental statistics.
+
+The `scripts/` directory contains utilities for running experiments, generating plots, and performing the SIRD comparison.
+
+## Technology Stack
+
+- **Programming Language:** C++
+- **Build System:** CMake
+- **Concurrency:** Standard C++ Thread Library
+- **Asynchronous Execution:** C++ Async Facilities
+- **Experimental Data:** CSV
+- **Analysis and Visualization:** Python scripts
+- **Epidemiological Model:** SIRD
+
+## Repository Structure
+
+```text id="ps6j0z"
+.
+├── include/
+│   ├── CLI.h
+│   ├── CSVWriter.h
+│   ├── Grid.h
+│   ├── ParameterSweep.h
+│   ├── Random.h
+│   ├── Simulation.h
+│   ├── SnapshotWriter.h
+│   └── ThreadPool.h
+├── src/
+│   ├── CLI.cpp
+│   ├── CSVWriter.cpp
+│   ├── Grid.cpp
+│   ├── ParameterSweep.cpp
+│   ├── Random.cpp
+│   ├── Simulation.cpp
+│   ├── SnapshotWriter.cpp
+│   ├── ThreadPool.cpp
+│   ├── benchmark.cpp
+│   └── main.cpp
+├── scripts/
+├── results/
+├── tests/
+├── CMakeLists.txt
+├── README.md
+└── .gitignore
+```
 
 ## Build Instructions
 
-Configure the project:
+### Configure
 
-    cmake -S . -B build
+```bash id="pw0kps"
+cmake -S . -B build
+```
 
-Build the project:
+### Build
 
-    cmake --build build -j2
+```bash id="v4q0ge"
+cmake --build build -j2
+```
 
-## Branch Information
+### Run Tests
 
-- **Branch:** `Part-E`
-- **Part:** Epidemic Experiments
+```bash id="j7m2rr"
+ctest --test-dir build --output-on-failure
+```
 
-This branch contains the implementation and related files for Part E of CSE600 Assignment 3.
+## Project Focus
+
+This module focuses on computational epidemiology, experimental analysis, intervention evaluation, and comparison of simulation-based epidemic outcomes with a compartmental disease model.
+
+---
+
+*Epidemiological Modelling and Experimental Analysis — Computational investigation of infectious disease dynamics.*
