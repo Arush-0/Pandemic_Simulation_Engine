@@ -1,71 +1,156 @@
-# Part D – Performance Evaluation
+# Performance Benchmarking and Analysis
 
-## Project Information
-
-- **Student Name:** Arush Samanth
-- **Roll Number:** MT26030
-- **Programme:** M.Tech, Computer Science and Engineering
-- **Institution:** IIIT Delhi
-- **Course:** CSE600
-- **Assignment:** 3
-- **Part:** D – Performance Evaluation
+A performance evaluation framework for studying the computational efficiency, scalability, and execution behaviour of a parallel and asynchronous pandemic simulation system.
 
 ## Overview
 
-This part focuses on evaluating the performance of the pandemic simulation.
+This module evaluates the performance of the grid-based pandemic simulation under different execution configurations.
 
-The main objective is to analyse how different execution configurations affect simulation time and the benefits of parallel and asynchronous execution.
+The primary objective is to understand how parallel processing, workload distribution, thread count, and asynchronous operations influence execution time and computational efficiency.
 
-## Performance Evaluation
+The benchmarking experiments provide quantitative measurements for comparing different simulation configurations.
 
-The experiments focus on comparing simulation performance under different configurations.
+## Performance Metrics
 
-The analysis includes:
+The evaluation focuses on the following metrics:
 
-- Execution time.
-- Speedup.
-- Parallel efficiency.
-- Different thread counts.
-- Different grid division methods.
-- Scheduling and chunk-size configurations.
-- Performance of asynchronous snapshot operations.
+### Execution Time
+
+Measures the time required to complete a simulation or computational workload.
+
+### Speedup
+
+Measures the performance improvement achieved by parallel execution compared with sequential execution.
+
+\[
+Speedup = \frac{T_{sequential}}{T_{parallel}}
+\]
+
+### Parallel Efficiency
+
+Measures how effectively the available processing threads contribute to parallel execution.
+
+\[
+Efficiency = \frac{Speedup}{Number\ of\ Threads}
+\]
+
+## Benchmarking Areas
+
+### Thread Count Analysis
+
+Studies how execution time and parallel efficiency change with different numbers of worker threads.
+
+### Grid Partitioning Analysis
+
+Evaluates the effect of different workload distribution strategies, including:
+
+- Row-wise partitioning.
+- Square-block partitioning.
+- Interleaved-row partitioning.
+
+### Scheduling and Chunk-Size Analysis
+
+Investigates how workload scheduling and chunk-size configurations influence execution performance.
+
+### Asynchronous Processing Analysis
+
+Evaluates the execution behaviour of asynchronous snapshot operations and compares blocking and asynchronous processing approaches.
 
 ## Scaling Analysis
 
-Scaling experiments help understand how the simulation performs when the number of threads or the problem size changes.
+### Strong Scaling
 
-- **Strong Scaling:** Studies execution time when the number of threads increases while keeping the problem size fixed.
-- **Weak Scaling:** Studies performance when the problem size increases along with the number of threads.
+Studies how execution time changes when the number of threads increases while the total problem size remains fixed.
 
-## Key Objectives
+### Weak Scaling
 
-- Measure simulation execution time.
-- Compare sequential and parallel performance.
-- Analyse speedup and efficiency.
-- Study the impact of thread count and work distribution.
-- Understand the performance impact of asynchronous operations.
+Studies how performance changes when the problem size increases along with the number of processing threads.
 
-## Technologies Used
+## Experimental Results
 
-- C++
-- CMake
-- Multithreading
-- Asynchronous Programming
-- Performance Benchmarking
+This module maintains generated benchmark results, including:
+
+- Execution-time measurements.
+- Speedup and efficiency plots.
+- Thread-count comparisons.
+- Grid partitioning comparisons.
+- Chunk-size and scheduling experiments.
+- Asynchronous processing measurements.
+
+The `results/` directory contains the generated plots and CSV data used for performance analysis.
+
+## Analysis and Visualization
+
+The `scripts/` directory contains execution and plotting utilities used to run benchmark configurations and generate visual representations of the results.
+
+The generated outputs support quantitative comparison across different configurations.
+
+## Technology Stack
+
+- **Programming Language:** C++
+- **Build System:** CMake
+- **Concurrency:** Standard C++ Thread Library
+- **Asynchronous Execution:** C++ Async Facilities
+- **Data Storage:** CSV
+- **Visualization:** Python plotting scripts
+- **Benchmarking:** Execution-time and scalability analysis
+
+## Repository Structure
+
+```text
+.
+├── include/
+│   ├── CLI.h
+│   ├── CSVWriter.h
+│   ├── Grid.h
+│   ├── ParameterSweep.h
+│   ├── Random.h
+│   ├── Simulation.h
+│   ├── SnapshotWriter.h
+│   └── ThreadPool.h
+├── src/
+│   ├── CLI.cpp
+│   ├── CSVWriter.cpp
+│   ├── Grid.cpp
+│   ├── ParameterSweep.cpp
+│   ├── Random.cpp
+│   ├── Simulation.cpp
+│   ├── SnapshotWriter.cpp
+│   ├── ThreadPool.cpp
+│   ├── benchmark.cpp
+│   └── main.cpp
+├── scripts/
+├── results/
+├── tests/
+├── CMakeLists.txt
+├── README.md
+└── .gitignore
+```
 
 ## Build Instructions
 
-Configure the project:
+### Configure
 
-    cmake -S . -B build
+```bash
+cmake -S . -B build
+```
 
-Build the project:
+### Build
 
-    cmake --build build -j2
+```bash
+cmake --build build -j2
+```
 
-## Branch Information
+### Run Tests
 
-- **Branch:** `Part-D`
-- **Part:** Performance Evaluation
+```bash
+ctest --test-dir build --output-on-failure
+```
 
-This branch contains the implementation and related files for Part D of CSE600 Assignment 3.
+## Project Focus
+
+This module focuses on performance engineering, computational scalability, workload distribution, and quantitative evaluation of parallel and asynchronous simulation techniques.
+
+---
+
+*Performance Benchmarking and Analysis — Measuring scalability and computational efficiency.*
