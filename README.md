@@ -1,104 +1,173 @@
-# Parallel and Asynchronous Simulation of Pandemic Spread
+# Pandemic Simulation Engine
 
-## Project Information
-
-- **Student Name:** Arush Samanth
-- **Roll Number:** MT26030
-- **Programme:** M.Tech, Computer Science and Engineering
-- **Institution:** IIIT Delhi
-- **Course:** CSE600
-- **Assignment:** 3
+A high-performance C++ simulation system for modelling infectious disease transmission across a two-dimensional population grid. The project explores sequential execution, parallel computing, asynchronous processing, performance benchmarking, and epidemiological analysis.
 
 ## Project Overview
 
-This project focuses on simulating the spread of an infectious disease through a population. It explores sequential execution, parallel programming, asynchronous operations and performance evaluation.
+Pandemic Simulation Engine models the spread of an infectious disease through a population. Each individual is represented by a cell in a two-dimensional grid, and the individual's health state evolves as the simulation progresses.
 
-The population is represented as a two-dimensional grid, where each cell represents one person.
+The system is designed to study disease transmission, population-level outcomes, and the computational performance of different simulation strategies.
 
-## Disease States
+The project brings together concepts from object-oriented programming, concurrent programming, performance engineering, and computational epidemiology.
 
-Each person can be in one of the following states:
+## Core Simulation Model
 
-- **S – Susceptible:** Can become infected.
-- **I – Infected:** Currently infected.
-- **R – Recovered:** Has recovered from the disease.
-- **V – Vaccinated:** Has been vaccinated.
-- **D – Deceased:** Has died.
+The population is represented using a two-dimensional grid. Each cell represents one individual.
 
-## Assignment Parts
+The simulation tracks the following health states:
 
-The assignment is divided into five parts, maintained in separate Git branches.
+- **Susceptible (S):** Individuals who can become infected.
+- **Infected (I):** Individuals currently carrying the infection.
+- **Recovered (R):** Individuals who have recovered from the disease.
+- **Vaccinated (V):** Individuals who have received vaccination.
+- **Deceased (D):** Individuals who have died due to the disease.
 
-| Branch | Part | Description |
-|---|---|---|
-| `main` | Part A | Sequential Simulation |
-| `Part-B` | Part B | Parallel Simulation |
-| `Part-C` | Part C | Asynchronous Operations |
-| `Part-D` | Part D | Performance Evaluation |
-| `Part-E` | Part E | Epidemic Experiments |
+The simulation updates the population over successive time steps to model the progression of an epidemic.
 
-### Part A – Sequential Simulation
+## Key Capabilities
 
-This part implements the basic disease simulation using a single thread. It handles population initialization, daily state updates, disease spread and saving simulation results.
+### Sequential Simulation
+Implements the baseline simulation using a single execution thread. It manages population initialization, disease transmission, daily state transitions, and simulation output.
 
-### Part B – Parallel Simulation
+### Parallel Execution
+Extends the simulation through multithreading. The population grid is divided into smaller workloads that can be processed concurrently.
 
-This part extends the simulation using multiple threads. The population grid is divided into smaller sections so that different threads can process the simulation in parallel.
+Different workload distribution strategies are explored, including:
+- Row-wise partitioning.
+- Square-block partitioning.
+- Interleaved-row partitioning.
 
-Different grid division and scheduling approaches are explored.
+### Asynchronous Processing
+Introduces asynchronous execution for supporting tasks such as:
+- Saving simulation snapshots in the background.
+- Executing multiple simulation experiments.
+- Managing asynchronous task completion.
 
-### Part C – Asynchronous Operations
+This reduces unnecessary blocking of the primary simulation workflow.
 
-This part introduces asynchronous operations for tasks such as saving simulation snapshots and running multiple experiments.
+### Performance Benchmarking
+Evaluates the computational performance of different execution configurations.
 
-The objective is to perform background tasks without unnecessarily blocking the main simulation.
+The analysis includes:
+- Execution time.
+- Parallel speedup.
+- Parallel efficiency.
+- Thread-count comparison.
+- Grid partitioning strategies.
+- Scheduling and chunk-size configurations.
+- Asynchronous processing overhead.
+- Strong and weak scaling analysis.
 
-### Part D – Performance Evaluation
+### Epidemiological Analysis
+Investigates how different disease parameters and intervention strategies influence epidemic progression.
 
-This part evaluates the performance of the simulation using different configurations.
+The experiments include:
+- Infection probability.
+- Vaccination.
+- Mask-related interventions.
+- Lockdown measures.
+- Comparison with the SIRD epidemic model.
 
-It studies execution time, speedup, efficiency, thread count, grid division, scheduling and the effect of asynchronous operations.
+## Technology Stack
 
-### Part E – Epidemic Experiments
+- **Programming Language:** C++
+- **Build System:** CMake
+- **Concurrency:** Standard C++ Thread Library
+- **Asynchronous Execution:** C++ Future and Async Facilities
+- **Data Output:** CSV
+- **Version Control:** Git and GitHub
 
-This part studies how different factors affect disease spread.
+## Repository Structure
 
-The experiments include changes in infection probability, vaccination, masks and lockdown. The simulation is also compared with a standard SIRD epidemic model.
+```text
+Pandemic-Simulation-Engine/
+├── include/
+│   ├── CLI.h
+│   ├── CSVWriter.h
+│   ├── Grid.h
+│   ├── Random.h
+│   └── Simulation.h
+├── src/
+│   ├── CLI.cpp
+│   ├── CSVWriter.cpp
+│   ├── Grid.cpp
+│   ├── Random.cpp
+│   ├── Simulation.cpp
+│   └── main.cpp
+├── tests/
+│   └── test.cpp
+├── report/
+├── CMakeLists.txt
+├── README.md
+└── .gitignore
+```
 
-## Technologies Used
+Additional modules, scripts, experiment outputs, and benchmarking files are maintained in their respective development branches.
 
-- C++
-- CMake
-- Multithreading
-- Asynchronous Programming
-- CSV for storing simulation results
-- Git and GitHub
+## Build and Execution
 
-## Build Instructions
+### Prerequisites
 
-Make sure CMake and a compatible C++ compiler are installed.
+- C++ compiler with C++17 support.
+- CMake.
+- Git.
 
-Clone the repository:
+### Clone the Repository
 
-    git clone https://github.com/Arush-0/oopd-a3.git
-    cd oopd-a3
+```bash
+git clone https://github.com/Arush-0/oopd-a3.git
+cd oopd-a3
+```
 
-Configure the project:
+### Configure the Build
 
-    cmake -S . -B build
+```bash
+cmake -S . -B build
+```
 
-Build the project:
+### Compile the Project
 
-    cmake --build build -j2
+```bash
+cmake --build build -j2
+```
 
-## Switching Between Parts
+### Run Tests
 
-Use the following commands to switch between assignment branches:
+```bash
+ctest --test-dir build --output-on-failure
+```
 
-    git switch main
-    git switch Part-B
-    git switch Part-C
-    git switch Part-D
-    git switch Part-E
+The available executable and test targets depend on the checked-out branch and its CMake configuration.
 
-Each branch contains the implementation and README for its respective part.
+## Development Architecture
+
+The project is organized into separate development branches, each focusing on a specific technical area.
+
+| Branch | Focus Area |
+|---|---|
+| `main` | Sequential Simulation |
+| `feature/parallel-execution` | Parallel Execution |
+| `feature/asynchronous-processing` | Asynchronous Processing |
+| `analysis/performance-benchmarking` | Performance Benchmarking |
+| `analysis/epidemiological-modelling` | Epidemiological Analysis |
+
+## Engineering Objectives
+
+- Model infectious disease transmission over a population grid.
+- Explore sequential and concurrent simulation strategies.
+- Apply multithreading to computational workloads.
+- Use asynchronous execution for background operations.
+- Evaluate scalability and parallel performance.
+- Study the effect of intervention parameters on epidemic progression.
+- Compare grid-based simulation outcomes with an analytical epidemic model.
+
+## Project Information
+
+- **Developer:** Arush Samanth
+- **Programme:** M.Tech, Computer Science and Engineering
+- **Institution:** IIIT Delhi
+- **Course Context:** CSE600
+
+---
+
+*Pandemic Simulation Engine — Exploring Concurrent Computing and Computational Epidemiology.*
