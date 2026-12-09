@@ -1,58 +1,116 @@
-# Part C – Asynchronous Operations
+# Asynchronous Processing Engine
 
-## Project Information
-
-- **Student Name:** Arush Samanth
-- **Roll Number:** MT26030
-- **Programme:** M.Tech, Computer Science and Engineering
-- **Institution:** IIIT Delhi
-- **Course:** CSE600
-- **Assignment:** 3
-- **Part:** C – Asynchronous Operations
+A C++ implementation exploring asynchronous execution, background snapshot generation, and concurrent experiment processing in a grid-based pandemic simulation.
 
 ## Overview
 
-This part focuses on using asynchronous operations in the pandemic simulation.
+This module introduces asynchronous processing into the pandemic simulation system.
 
-The main objective is to perform additional tasks in the background while the main simulation continues running.
+The objective is to execute supporting operations independently while the primary simulation continues its execution. This reduces unnecessary blocking and provides a foundation for managing background computational tasks.
 
-## Asynchronous Operations
+## Asynchronous Execution
 
-Asynchronous programming allows certain tasks to execute independently instead of making the main execution wait for them to finish.
+Asynchronous programming allows tasks to execute independently of the main execution flow.
 
-In this part, asynchronous operations are explored for tasks such as:
+This module explores asynchronous operations for:
 
 - Saving simulation snapshots in the background.
 - Running multiple simulation experiments.
 - Managing the completion of asynchronous tasks.
+- Coordinating background operations with simulation execution.
 
-## Key Objectives
+## Background Snapshot Processing
 
-- Introduce asynchronous operations into the simulation.
-- Perform snapshot saving without unnecessarily blocking the main simulation.
-- Run multiple experiments using asynchronous execution.
-- Understand how background tasks affect overall execution.
+Simulation snapshots provide a way to preserve the state of the population during execution.
 
-## Technologies Used
+Snapshot processing is designed to execute independently of the primary simulation workflow, reducing the need for the simulation to wait for every supporting operation.
 
-- C++
-- CMake
-- Asynchronous Programming
-- Standard C++ Future and Async Facilities
+## Parameter Sweep Processing
+
+Parameter sweeps allow multiple simulation experiments to be performed using different parameter configurations.
+
+The implementation includes a parameter sweep module to support the execution and management of multiple experimental configurations.
+
+## Thread Management
+
+The project uses a thread-pool component to support worker-thread management and task execution.
+
+Asynchronous processing and thread management provide mechanisms for handling independent computational tasks.
+
+## Key Engineering Areas
+
+- Asynchronous programming in C++.
+- Background task execution.
+- Future-based task management.
+- Concurrent experiment processing.
+- Simulation snapshot generation.
+- Parameter sweep execution.
+- Thread-pool architecture.
+
+## Technology Stack
+
+- **Programming Language:** C++
+- **Build System:** CMake
+- **Concurrency:** Standard C++ Thread Library
+- **Asynchronous Execution:** C++ Future and Async Facilities
+- **Data Output:** CSV
+
+## Repository Structure
+
+```text
+.
+├── include/
+│   ├── CLI.h
+│   ├── CSVWriter.h
+│   ├── Grid.h
+│   ├── ParameterSweep.h
+│   ├── Random.h
+│   ├── Simulation.h
+│   ├── SnapshotWriter.h
+│   └── ThreadPool.h
+├── src/
+│   ├── CLI.cpp
+│   ├── CSVWriter.cpp
+│   ├── Grid.cpp
+│   ├── ParameterSweep.cpp
+│   ├── Random.cpp
+│   ├── Simulation.cpp
+│   ├── SnapshotWriter.cpp
+│   ├── ThreadPool.cpp
+│   └── main.cpp
+├── scripts/
+│   └── test_parallel.sh
+├── tests/
+│   └── test.cpp
+├── CMakeLists.txt
+├── README.md
+└── .gitignore
+```
 
 ## Build Instructions
 
-Configure the project:
+### Configure
 
-    cmake -S . -B build
+```bash
+cmake -S . -B build
+```
 
-Build the project:
+### Build
 
-    cmake --build build -j2
+```bash
+cmake --build build -j2
+```
 
-## Branch Information
+### Run Tests
 
-- **Branch:** `Part-C`
-- **Part:** Asynchronous Operations
+```bash
+ctest --test-dir build --output-on-failure
+```
 
-This branch contains the implementation and related files for Part C of CSE600 Assignment 3.
+## Project Focus
+
+This module explores how asynchronous execution can improve the organization of supporting tasks in computational simulations, particularly snapshot generation and multiple experiment execution.
+
+---
+
+*Asynchronous Processing Engine — Background execution for computational simulation workflows.*
