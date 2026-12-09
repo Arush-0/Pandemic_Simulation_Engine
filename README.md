@@ -1,65 +1,120 @@
-# Part B – Parallel Simulation
+# Parallel Execution Engine
 
-## Project Information
-
-- **Student Name:** Arush Samanth
-- **Roll Number:** MT26030
-- **Programme:** M.Tech, Computer Science and Engineering
-- **Institution:** IIIT Delhi
-- **Course:** CSE600
-- **Assignment:** 3
-- **Part:** B – Parallel Simulation
+A multithreaded C++ implementation of a grid-based pandemic simulation, designed to explore parallel workload distribution and concurrent processing.
 
 ## Overview
 
-This part focuses on extending the sequential pandemic simulation using parallel programming.
+This module extends the sequential disease simulation by distributing population-grid computations across multiple threads.
 
-The main objective is to use multiple threads to process different portions of the population grid simultaneously and reduce the simulation's execution time.
+Instead of processing the entire population using a single execution thread, the simulation divides the grid into smaller workloads. Multiple threads process their assigned portions concurrently.
 
-## Parallel Simulation
+The objective is to improve computational performance while maintaining the correctness of simulation updates.
 
-The population is represented as a two-dimensional grid. Instead of processing the complete grid using a single thread, the work is divided among multiple threads.
+## Parallel Processing Architecture
 
-Each thread processes its assigned portion of the grid during the simulation update.
+The population is represented as a two-dimensional grid. During each simulation update, the grid is partitioned into independent regions that can be processed by different threads.
 
-## Grid Division Methods
+The implementation explores multiple workload distribution strategies.
 
-Different grid division approaches are explored:
+### Grid Partitioning Strategies
 
-- **Row-wise Division:** Divides the grid into groups of rows.
-- **Square Block Division:** Divides the grid into smaller square blocks.
-- **Interleaved Row Division:** Distributes rows among threads in an interleaved manner.
+**1. Row-wise Partitioning**
 
-These approaches are studied to understand how work distribution affects parallel performance.
+Divides the population grid into groups of rows. Each worker thread processes its assigned rows.
 
-## Key Objectives
+**2. Square-block Partitioning**
 
-- Introduce multithreading into the simulation.
-- Divide the population grid among multiple threads.
-- Explore different grid division methods.
-- Study the effect of thread count on execution time.
-- Maintain correct simulation updates during parallel execution.
+Divides the grid into smaller square-shaped regions. Each thread processes an assigned block.
 
-## Technologies Used
+**3. Interleaved-row Partitioning**
 
-- C++
-- CMake
-- Multithreading
-- Standard C++ Thread Library
+Distributes rows among threads in an interleaved pattern rather than assigning consecutive row ranges.
+
+These strategies provide different approaches to distributing computational work across available threads.
+
+## Thread Management
+
+The implementation uses the standard C++ thread library to execute simulation workloads concurrently.
+
+A thread pool is included to support worker-thread management and task execution.
+
+The parallel execution workflow involves:
+- Dividing the simulation grid into workloads.
+- Assigning workloads to worker threads.
+- Processing grid regions concurrently.
+- Coordinating worker completion.
+- Maintaining consistent simulation updates.
+
+## Key Engineering Areas
+
+- Multithreaded programming in C++.
+- Thread creation and management.
+- Parallel workload distribution.
+- Two-dimensional grid partitioning.
+- Thread-pool architecture.
+- Concurrent simulation processing.
+- Performance-oriented computation.
+
+## Technology Stack
+
+- **Programming Language:** C++
+- **Build System:** CMake
+- **Concurrency:** Standard C++ Thread Library
+- **Thread Management:** Thread Pool
+- **Testing:** C++ test framework integrated into the project
+
+## Repository Structure
+
+```text
+.
+├── include/
+│   ├── CLI.h
+│   ├── CSVWriter.h
+│   ├── Grid.h
+│   ├── Random.h
+│   ├── Simulation.h
+│   └── ThreadPool.h
+├── src/
+│   ├── CLI.cpp
+│   ├── CSVWriter.cpp
+│   ├── Grid.cpp
+│   ├── Random.cpp
+│   ├── Simulation.cpp
+│   ├── ThreadPool.cpp
+│   └── main.cpp
+├── scripts/
+│   └── test_parallel.sh
+├── tests/
+│   └── test.cpp
+├── CMakeLists.txt
+├── README.md
+└── .gitignore
+```
 
 ## Build Instructions
 
-Configure the project:
+### Configure
 
-    cmake -S . -B build
+```bash
+cmake -S . -B build
+```
 
-Build the project:
+### Build
 
-    cmake --build build -j2
+```bash
+cmake --build build -j2
+```
 
-## Branch Information
+### Run Tests
 
-- **Branch:** `Part-B`
-- **Part:** Parallel Simulation
+```bash
+ctest --test-dir build --output-on-failure
+```
 
-This branch contains the implementation and related files for Part B of CSE600 Assignment 3.
+## Project Focus
+
+This module focuses on the use of multithreading and workload partitioning to accelerate computationally intensive grid-based simulations.
+
+---
+
+*Parallel Execution Engine — Concurrent processing for grid-based epidemic simulation.*
